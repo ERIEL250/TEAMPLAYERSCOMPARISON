@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import PropTypes from 'prop-types';
 import sportsDBService, { DEFAULT_PLAYER_IMAGE } from '../services/sportsDBService';
+import { playerPhotoService } from '../services/playerPhotoService';
 import './PlayerImage.css';
 
 const PlayerImage = ({
@@ -12,6 +13,7 @@ const PlayerImage = ({
   manualUploadEnabled,
   fallbackUrl,
   style = {},
+  team,
 }) => {
   const [imageUrl, setImageUrl] = useState(fallbackUrl || DEFAULT_PLAYER_IMAGE);
   const [isLoading, setIsLoading] = useState(true);
@@ -47,7 +49,19 @@ const PlayerImage = ({
 
     loadTimeoutRef.current = setTimeout(async () => {
       try {
-        const url = await sportsDBService.fetchPlayerImage(player);
+        let url = fallbackUrl || DEFAULT_PLAYER_IMAGE;
+        
+        if (team) {
+          const wikimediaPhoto = await playerPhotoService.getPlayerPhoto(player, team);
+          if (wikimediaPhoto) {
+            url = wikimediaPhoto.url;
+          }
+        }
+        
+        if (url === DEFAULT_PLAYER_IMAGE || url === fallbackUrl) {
+          url = await sportsDBService.fetchPlayerImage(player);
+        }
+        
         setImageUrl(url);
         if (onImageLoaded) onImageLoaded(player.id, url);
       } catch (err) {
@@ -58,7 +72,7 @@ const PlayerImage = ({
         setIsLoading(false);
       }
     }, 50);
-  }, [player, fallbackUrl, onImageLoaded]);
+  }, [player, fallbackUrl, onImageLoaded, team]);
 
   useEffect(() => {
     loadImage();
@@ -161,6 +175,7 @@ PlayerImage.propTypes = {
   manualUploadEnabled: PropTypes.bool,
   fallbackUrl: PropTypes.string,
   style: PropTypes.object,
+  team: PropTypes.object,
 };
 
 export default PlayerImage;

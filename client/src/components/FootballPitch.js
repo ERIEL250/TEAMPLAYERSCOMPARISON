@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import PlayerImage from './PlayerImage';
 import { getFormation } from '../utils/formations';
 import './FootballPitch.css';
@@ -71,9 +71,7 @@ const FootballPitch = ({
                 onPlayerSelect &&
                 onPlayerSelect(position.id, player)
               }
-              onDragOver={(e) => isEditable && onDragOver && onDragOver(e, position.id)}
-              onDragLeave={() => isEditable && onDragLeave && onDragLeave()}
-              onDrop={() => isEditable && onDrop && onDrop(position.id)}
+              onDragOver={(e) => isEditable && onDragOver && onDragOver(e, position.id)} onDragEnter={(e) => isEditable && onDragOver && onDragOver(e, position.id)} onDragLeave={() => isEditable && onDragLeave && onDragLeave()} onDrop={(e) => { e.preventDefault(); e.stopPropagation(); isEditable && onDrop && onDrop(position.id); }}
             >
               {player ? (
                 <div

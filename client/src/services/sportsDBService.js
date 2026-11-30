@@ -178,8 +178,14 @@ class SportsDBService {
       const response = await axios.get(`${FOOTBALL_API_SPORTS_API_URL}/player-photo/${playerId}`);
       const data = response.data;
       
+      let photoUrl = null;
       if (data?.response?.[0]?.player?.photo) {
-        const photoUrl = data.response[0].player.photo;
+        photoUrl = data.response[0].player.photo;
+      } else if (data?.response?.[0]?.photo) {
+        photoUrl = data.response[0].photo;
+      }
+      
+      if (photoUrl) {
         this.cachedImages[cacheKey] = {
           url: photoUrl,
           timestamp: Date.now(),

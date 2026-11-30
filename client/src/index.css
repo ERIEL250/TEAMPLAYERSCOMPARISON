@@ -114,6 +114,11 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  transform: scale(1);
+  transform-origin: top left;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {

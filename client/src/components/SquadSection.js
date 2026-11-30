@@ -1,6 +1,6 @@
 import React from 'react';
 import PlayerCard from './PlayerCard';
-import { POSITION_CATEGORIES } from '../utils/positionUtils';
+
 
 const SquadSection = ({
   groupedPlayers,

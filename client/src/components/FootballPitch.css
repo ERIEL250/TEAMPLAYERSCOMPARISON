@@ -1,4 +1,4 @@
-.pitch-container {
+﻿.pitch-container {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -9,7 +9,7 @@
   position: relative;
   width: 100%;
   max-width: 500px;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 3 / 4;
   background: linear-gradient(180deg, #166534 0%, #15803d 50%, #166534 100%);
   border-radius: 12px;
   overflow: hidden;
@@ -139,6 +139,7 @@
   cursor: default;
   transition: all 0.2s ease;
   z-index: 10;
+  touch-action: none;
 }
 
 .pitch-player-slot.drag-over {
@@ -185,6 +186,7 @@
 .draggable-player {
   cursor: grab;
   transition: transform 0.2s ease, opacity 0.2s ease;
+  touch-action: none;
 }
 
 .draggable-player:active {
@@ -299,71 +301,8 @@
   margin: 0;
 }
 
-.bench-slots {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-  gap: 12px;
-}
-
-.bench-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  background: #0f172a;
-  border-radius: 8px;
-  border: 1px solid #334155;
-  transition: all 0.2s ease;
-  cursor: default;
-}
-
-.bench-slot.selectable {
-  cursor: pointer;
-}
-
-.bench-slot.selectable:hover {
-  border-color: #10b981;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.bench-player-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-}
-
-.bench-player-details {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.bench-player-name {
-  font-size: 12px;
-  font-weight: 600;
-  color: #f1f5f9;
-  text-align: center;
-}
-
-.bench-player-position {
-  font-size: 11px;
-  color: #94a3b8;
-}
-
-.empty-bench-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 16px;
-  color: #64748b;
-  font-size: 13px;
-  border: 1px dashed rgba(148, 163, 184, 0.5);
-  border-radius: 6px;
-}
+/* CRITICAL PITCH DROP FIX */
+.pitch-player-slot { z-index: 101 !important; pointer-events: auto !important; background: rgba(34, 197, 94, 0.05) !important; border: 2px dashed rgba(255, 255, 255, 0.3) !important; }
+.pitch-player-slot * { pointer-events: auto !important; }
+.pitch-player-slot.drag-over { background: rgba(34, 197, 94, 0.3) !important; border-color: #22c55e !important; transform: translate(-50%, -50%) scale(1.1) !important; }
+.pitch-player-slot.empty { min-height: 90px !important; min-width: 90px !important; display: flex !important; align-items: center !important; justify-content: center !important; }

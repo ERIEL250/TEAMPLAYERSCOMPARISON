@@ -6,7 +6,6 @@ import {
   PointerSensor,
   useSensor,
   useSensors,
-  DragOverlay,
   useDraggable,
   useDroppable,
 } from '@dnd-kit/core';

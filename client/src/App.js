@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
+import React, { useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
 import { useAppContext } from './contexts/AppContext';
 import { competitionService, teamService } from './services/apiService';
 import { groupPlayersByPosition, filterPlayers } from './utils/positionUtils';
@@ -7,7 +7,7 @@ import sportsDBService from './services/sportsDBService';
 import CompetitionSelector from './components/CompetitionSelector';
 import TeamCrest from './components/TeamCrest';
 import SquadSection from './components/SquadSection';
-import ScoreChart from './components/ScoreChart';
+
 import DarkModeToggle from './components/DarkModeToggle';
 import LineupPresetManager from './components/LineupPresetManager';
 import ShareLineupButton from './components/ShareLineupButton';
@@ -148,10 +148,12 @@ function App() {
             );
 
             players.forEach((playerData) => {
-              if (playerData.player?.id && playerData.player?.photo) {
-                const cacheKey = `football_api_sports_player_photo_${playerData.player.id}`;
+              const playerId = playerData.player?.id || playerData.id;
+              const playerPhoto = playerData.player?.photo || playerData.photo;
+              if (playerId && playerPhoto) {
+                const cacheKey = `football_api_sports_player_photo_${playerId}`;
                 sportsDBService.cachedImages[cacheKey] = {
-                  url: playerData.player.photo,
+                  url: playerPhoto,
                   timestamp: Date.now(),
                   source: 'football_api_sports_squad',
                 };
@@ -295,9 +297,7 @@ function App() {
     [teamBPlayers, playerSearchB, positionFilterB]
   );
 
-  const teamASelected = selectedPlayersA.size;
-  const teamBSelected = selectedPlayersB.size;
-  const totalSelected = teamASelected + teamBSelected;
+
 
   const filteredTeamsA = useMemo(
     () =>
@@ -699,71 +699,7 @@ function App() {
           </section>
         )}
 
-        {teamA && teamB && (
-          <section className="section results-section">
-            <h2>4. Overall Results</h2>
-            <p className="selection-note">
-              Results are based on your manual player selections. This reflects
-              your choices, not an objective statistical judgment of player
-              quality.
-            </p>
-            <div className="scoreboard">
-              <div className="team-score team-a-score">
-                <TeamCrest team={teamA} size={80} />
-                <h3>{teamA?.name || 'Team A'}</h3>
-                <div className="score-value">{teamASelected}</div>
-                <p>selected players</p>
-              </div>
-              <div className="score-divider">
-                <div className="verdict">
-                  {teamASelected > teamBSelected
-                    ? ' Team A has more selected players!'
-                    : teamBSelected > teamASelected
-                      ? ' Team B has more selected players!'
-                      : ' Equal number of selected players!'}
-                </div>
-              </div>
-              <div className="team-score team-b-score">
-                <TeamCrest team={teamB} size={80} />
-                <h3>{teamB?.name || 'Team B'}</h3>
-                <div className="score-value">{teamBSelected}</div>
-                <p>selected players</p>
-              </div>
-            </div>
 
-            <div className="stats-summary">
-              <p>Total selected players: {totalSelected}</p>
-              <p>
-                {teamA.name}: {teamASelected}/{teamAPlayers.length} players
-                selected
-              </p>
-              <p>
-                {teamB.name}: {teamBSelected}/{teamBPlayers.length} players
-                selected
-              </p>
-            </div>
-
-            <ScoreChart
-              teamA={teamA}
-              teamB={teamB}
-              teamASelected={teamASelected}
-              teamBSelected={teamBSelected}
-            />
-          </section>
-        )}
-
-        <footer className="app-footer">
-          <p>
-            Player images and data provided by{' '}
-            <a
-              href="https://www.thesportsdb.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              TheSportsDB
-            </a>
-          </p>
-        </footer>
       </main>
     </div>
   );

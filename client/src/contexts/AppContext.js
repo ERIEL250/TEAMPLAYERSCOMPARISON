@@ -29,6 +29,8 @@ const initialState = {
   darkMode: localStorage.getItem('darkMode') === 'true',
   playerImagesLoaded: false,
   playerImageCache: {},
+  comparisonPlayers: [],
+  comparisonMode: false,
 };
 
 function appReducer(state, action) {
@@ -107,6 +109,10 @@ function appReducer(state, action) {
           [action.payload.playerId]: action.payload.url,
         },
       };
+    case 'SET_COMPARISON_PLAYERS':
+      return { ...state, comparisonPlayers: action.payload };
+    case 'TOGGLE_COMPARISON_MODE':
+      return { ...state, comparisonMode: !state.comparisonMode };
     case 'CLEAR_ALL':
       return {
         ...initialState,
@@ -115,6 +121,7 @@ function appReducer(state, action) {
         darkMode: state.darkMode,
         playerImagesLoaded: state.playerImagesLoaded,
         playerImageCache: state.playerImageCache,
+        comparisonMode: state.comparisonMode,
       };
     default:
       return state;

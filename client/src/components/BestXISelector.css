@@ -1,16 +1,19 @@
-.best-xi-selector {
+﻿.best-xi-selector {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);
   width: 100%;
   min-width: 0;
+  max-width: 100%;
   padding: var(--spacing-xl);
   color: var(--text-primary);
   background: linear-gradient(135deg, var(--color-charcoal-900) 0%, var(--color-navy-900) 100%);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-xl);
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .best-xi-header {
@@ -127,12 +130,31 @@
   box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
 }
 
+.best-xi-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  width: 100%;
+}
+
+.best-xi-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.best-xi-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
 .best-xi-pitch {
   position: relative;
   isolation: isolate;
   width: 100%;
   max-width: 500px;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 3 / 4;
   background: linear-gradient(180deg, #166534 0%, #15803d 50%, #166534 100%);
   border-radius: 12px;
   overflow: hidden;
@@ -242,13 +264,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(60px, 9vw, 90px);
-  max-width: 90px;
+  width: clamp(60px, 11vw, 85px);
+  max-width: 85px;
   min-height: 70px;
   padding: var(--spacing-xs);
   transform: translate(-50%, -50%);
   border-radius: var(--radius-md);
   transition: all var(--transition-base);
+  touch-action: none;
 }
 
 .pitch-slot.empty {
@@ -264,7 +287,7 @@
 .pitch-slot.drag-over {
   background: rgba(var(--color-green-500-rgb), 0.3) !important;
   border-color: var(--color-green-400) !important;
-  transform: scale(1.05);
+  transform: translate(-50%, -50%) scale(1.05);
   box-shadow: 0 0 20px rgba(var(--color-green-500-rgb), 0.5);
 }
 
@@ -274,6 +297,7 @@
 
 .pitch-slot .slot-player {
   cursor: grab;
+  touch-action: none;
 }
 
 .pitch-slot .slot-player:active {
@@ -283,6 +307,7 @@
 .player-card-small,
 .substitute-card {
   cursor: grab;
+  touch-action: none;
 }
 
 .player-card-small:active,
@@ -305,6 +330,12 @@
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
   backdrop-filter: blur(6px);
+  transition: all var(--transition-base);
+}
+
+.slot-player.dragging {
+  opacity: 0.5;
+  transform: scale(1.05);
 }
 
 .slot-player img {
@@ -347,9 +378,14 @@
   font-weight: var(--font-bold);
   cursor: pointer;
   transition: all var(--transition-base);
+  opacity: 0;
+  visibility: hidden;
 }
 
+.slot-player:hover .remove-player-btn,
 .remove-player-btn:hover {
+  opacity: 1;
+  visibility: visible;
   background: #dc2626;
   transform: scale(1.1);
 }
@@ -392,7 +428,6 @@
 }
 
 .available-players-section {
-  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -508,6 +543,11 @@
   transition: all var(--transition-base);
 }
 
+.player-card-small.dragging {
+  opacity: 0.5;
+  transform: scale(1.02);
+}
+
 .player-card-small:hover {
   background: var(--bg-hover);
   border-color: var(--color-green-400);
@@ -607,6 +647,18 @@
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.substitute-card.dragging {
+  opacity: 0.5;
+  transform: scale(1.02);
+}
+
+.substitute-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--color-green-400);
+  transform: translateY(-1px);
 }
 
 .substitute-info {
@@ -628,9 +680,14 @@
   font-weight: var(--font-bold);
   cursor: pointer;
   transition: all var(--transition-base);
+  opacity: 0;
+  visibility: hidden;
 }
 
+.substitute-card:hover .substitute-remove-btn,
 .substitute-remove-btn:hover {
+  opacity: 1;
+  visibility: visible;
   color: var(--text-inverse);
   background: var(--color-accent-red);
 }
@@ -691,7 +748,8 @@
     gap: var(--spacing-xl);
     height: 100vh;
     max-height: 100vh;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .best-xi-header {
@@ -704,7 +762,9 @@
     gap: var(--spacing-xl);
     flex: 1;
     min-height: 0;
+    max-width: 100%;
     overflow: hidden;
+    box-sizing: border-box;
   }
 
   .best-xi-left-column {
@@ -737,8 +797,6 @@
 
   .formation-selector {
     flex-shrink: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
   }
 
   .available-players-section {
@@ -759,22 +817,18 @@
 
   .action-buttons {
     flex-shrink: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
   }
 }
 
-@media (max-width: 1200px) {
-  .available-players-section {
-    overflow: visible;
-  }
-
-  .available-players-section .players-grid {
-    overflow: visible;
-  }
-
+@media (min-width: 769px) and (max-width: 1200px) {
   .players-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .best-xi-content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
   }
 }
 
@@ -811,8 +865,6 @@
     justify-content: flex-start;
     margin-top: var(--spacing-sm);
   }
-
-
 
   .pitch-slot {
     width: clamp(64px, 13vw, 88px);
@@ -877,8 +929,6 @@
     padding: var(--spacing-sm);
   }
 
-
-
   .pitch-slot {
     width: 61px;
     min-height: 63px;
@@ -927,3 +977,27 @@
     gap: var(--spacing-sm);
   }
 }
+
+.dragging-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* DRAG AND DROP FIXES */
+.pitch-slot { cursor: pointer; pointer-events: auto; }
+.pitch-slot.empty { min-height: 80px; min-width: 80px; display: flex; align-items: center; justify-content: center; }
+.pitch-slot.drag-over { transform: scale(1.1); box-shadow: 0 0 20px rgba(34, 197, 94, 0.8); border-color: #22c55e !important; }
+.slot-player, .player-card-small, .substitute-card { cursor: grab; user-select: none; }
+.slot-player:active, .player-card-small:active, .substitute-card:active { cursor: grabbing; }
+.dragging { opacity: 0.5; transform: scale(1.05); }
+/* CRITICAL DROP FIX - Slot must be top of z-index */
+.pitch-slots { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100 !important; }
+.pitch-slot { position: absolute; z-index: 101 !important; pointer-events: auto !important; background: rgba(34, 197, 94, 0.05) !important; border: 2px dashed rgba(255, 255, 255, 0.3) !important; }
+.pitch-slot * { pointer-events: auto !important; }
+.pitch-slot.drag-over { background: rgba(34, 197, 94, 0.3) !important; border-color: #22c55e !important; transform: scale(1.1) !important; }
+.pitch-slot.empty { min-height: 90px !important; min-width: 90px !important; display: flex !important; align-items: center !important; justify-content: center !important; }

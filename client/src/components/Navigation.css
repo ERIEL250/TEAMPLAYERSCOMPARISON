@@ -58,6 +58,13 @@
   font-size: 1.2rem;
 }
 
+.nav-item .team-crest {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: transparent;
+}
+
 .nav-label {
   white-space: nowrap;
 }

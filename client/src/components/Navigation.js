@@ -1,10 +1,21 @@
 import React from 'react';
 import { useAppContext } from '../contexts/AppContext';
+import TeamCrest from './TeamCrest';
 import './Navigation.css';
 
 const Navigation = () => {
   const { state, dispatch } = useAppContext();
   const { appMode, teamA, teamB, teamALineup, teamBLineup } = state;
+
+  const getNavIcon = (item) => {
+    if (item.id === 'building-team-a' && teamA) {
+      return <TeamCrest team={teamA} size={32} />;
+    }
+    if (item.id === 'building-team-b' && teamB) {
+      return <TeamCrest team={teamB} size={32} />;
+    }
+    return <span className="nav-icon">{item.icon}</span>;
+  };
 
   const navItems = [
     {
@@ -16,16 +27,16 @@ const Navigation = () => {
     },
     {
       id: 'building-team-a',
-      label: 'Build Team A',
+      label: teamA ? `${teamA.name} Lineup` : 'Build Team A',
       icon: '🔵',
-      description: 'Create lineup for Team A',
+      description: teamA ? `Create lineup for ${teamA.name}` : 'Create lineup for Team A',
       enabled: !!teamA,
     },
     {
       id: 'building-team-b',
-      label: 'Build Team B',
+      label: teamB ? `${teamB.name} Lineup` : 'Build Team B',
       icon: '🔴',
-      description: 'Create lineup for Team B',
+      description: teamB ? `Create lineup for ${teamB.name}` : 'Create lineup for Team B',
       enabled: !!teamB,
     },
     {
@@ -40,6 +51,13 @@ const Navigation = () => {
       label: 'Best XI',
       icon: '🏆',
       description: 'Build combined best team',
+      enabled: !!teamA && !!teamB,
+    },
+    {
+      id: 'player-comparison',
+      label: 'Head-to-Head',
+      icon: '⚔️',
+      description: 'Compare players position by position',
       enabled: !!teamA && !!teamB,
     },
   ];
@@ -62,7 +80,7 @@ const Navigation = () => {
             disabled={!item.enabled}
             title={item.description}
           >
-            <span className="nav-icon">{item.icon}</span>
+            {getNavIcon(item)}
             <span className="nav-label">{item.label}</span>
           </button>
         ))}
