@@ -1,7 +1,14 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { useRecorder } from '../../contexts/RecorderContext';
 import { recorderService } from '../../services/recorderService';
 import './RecordingLibrary.css';
+
+const EXPORT_FORMATS = [
+  { id: 'webm', label: 'WebM (Universal)', description: 'Best quality, small file size' },
+  { id: 'mp4-youtube', label: 'YouTube MP4', description: '16:9 aspect ratio, optimized for YouTube' },
+  { id: 'mp4-tiktok', label: 'TikTok MP4', description: '9:16 vertical format, optimized for TikTok' },
+  { id: 'gif', label: 'GIF', description: 'Animated GIF for quick sharing' },
+];
 
 const RecordingLibrary = () => {
   const {
@@ -15,6 +22,7 @@ const RecordingLibrary = () => {
   
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState('');
+  const [showExportMenu, setShowExportMenu] = useState(null);
 
   if (!showLibrary) return null;
 
@@ -31,8 +39,9 @@ const RecordingLibrary = () => {
     }
   };
 
-  const handleExport = async (id) => {
-    await recorderService.exportRecording(id, 'webm');
+  const handleExport = async (recordingId, format) => {
+    await recorderService.exportRecording(recordingId, format);
+    setShowExportMenu(null);
   };
 
   const startEdit = (recording) => {
@@ -76,15 +85,42 @@ const RecordingLibrary = () => {
                     Duration: {formatTime(recording.duration)} | 
                     Created: {new Date(recording.createdAt).toLocaleString()}
                   </p>
+                  {recording.resolution && (
+                    <p className="recording-resolution">
+                      📐 {recording.resolution.label || `${recording.resolution.width}x${recording.resolution.height}`}
+                    </p>
+                  )}
                 </div>
                 
                 <div className="recording-actions">
                   <button className="rec-action-btn play" onClick={() => openPlayback(recording.id)}>
                     ▶ Play
                   </button>
-                  <button className="rec-action-btn export" onClick={() => handleExport(recording.id)}>
-                    📤 Export WebM
-                  </button>
+                  
+                  <div className="export-dropdown-container">
+                    <button 
+                      className="rec-action-btn export" 
+                      onClick={() => setShowExportMenu(showExportMenu === recording.id ? null : recording.id)}
+                    >
+                      📤 Export ▼
+                    </button>
+                    
+                    {showExportMenu === recording.id && (
+                      <div className="export-dropdown">
+                        {EXPORT_FORMATS.map((format) => (
+                          <button
+                            key={format.id}
+                            className="export-option"
+                            onClick={() => handleExport(recording.id, format.id)}
+                          >
+                            <div className="export-option-label">{format.label}</div>
+                            <div className="export-option-desc">{format.description}</div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  
                   <button className="rec-action-btn delete" onClick={() => handleDelete(recording.id)}>
                     🗑 Delete
                   </button>

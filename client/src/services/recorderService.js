@@ -1,4 +1,4 @@
-import { openDB } from 'idb';
+﻿import { openDB } from 'idb';
 import { record } from 'rrweb';
 
 const DB_NAME = 'ScreenRecorderDB';
@@ -210,10 +210,33 @@ class RecorderService {
     const recording = await this.getRecording(recordingId);
     if (!recording) throw new Error('Recording not found');
 
+    let fileExtension = 'webm';
+    let formatSuffix = '';
+    
+    switch(format) {
+      case 'mp4-youtube':
+        fileExtension = 'mp4';
+        formatSuffix = '_YouTube';
+        break;
+      case 'mp4-tiktok':
+        fileExtension = 'mp4';
+        formatSuffix = '_TikTok';
+        break;
+      case 'gif':
+        fileExtension = 'gif';
+        break;
+      default:
+        fileExtension = 'webm';
+    }
+
     const url = URL.createObjectURL(recording.video);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${recording.title.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.${format}`;
+    
+    const sanitizedTitle = recording.title.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_-]/g, '');
+    const dateStr = new Date().toISOString().split('T')[0];
+    
+    a.download = `${sanitizedTitle}${formatSuffix}_${dateStr}.${fileExtension}`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

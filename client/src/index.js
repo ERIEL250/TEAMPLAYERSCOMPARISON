@@ -1,20 +1,18 @@
-import React from 'react';
+﻿import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import { AppProvider } from './contexts/AppContext';
+import { RecorderProvider } from './contexts/RecorderContext';
 import { initMonitoring } from './utils/monitoring';
 import imagePreloader from './utils/imagePreloader';
 import sportsDBService from './services/sportsDBService';
 import { clearOldSilhouetteCache } from './utils/clearOldCache';
 
-// Initialize monitoring and error tracking
 initMonitoring();
 
-// Clear old silhouette-only cache entries to allow new local mappings to take effect
 clearOldSilhouetteCache();
 
-// Preload cached player images immediately on app start
 const preloadCachedImages = async () => {
   const cachedImages = sportsDBService.loadCacheFromStorage();
   const urls = Object.values(cachedImages)
@@ -35,7 +33,9 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <AppProvider>
-      <App />
+      <RecorderProvider>
+        <App />
+      </RecorderProvider>
     </AppProvider>
   </React.StrictMode>
 );

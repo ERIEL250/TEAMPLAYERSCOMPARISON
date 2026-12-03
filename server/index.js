@@ -14,7 +14,7 @@ const API_BASE = 'https://api.football-data.org/v4';
 const API_KEY = process.env.FOOTBALL_DATA_API_KEY;
 const SPORTS_DB_BASE = 'https://www.thesportsdb.com/api/v1/json/3';
 const FOOTBALL_API_SPORTS_BASE = 'https://v3.football.api-sports.io';
-const FOOTBALL_API_SPORTS_KEY = process.env.FOOTBALL_API_SPORTS;
+const FOOTBALL_API_SPORTS_KEY = process.env.FOOTBALL_API_SPORTS_KEY;
 
 const cache = new NodeCache({ stdTTL: 3600 });
 const sportsDbCache = new NodeCache({ stdTTL: 86400 });

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
+﻿import React, { useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
 import { useAppContext } from './contexts/AppContext';
 import { competitionService, teamService } from './services/apiService';
 import { groupPlayersByPosition, filterPlayers } from './utils/positionUtils';
@@ -12,6 +12,8 @@ import DarkModeToggle from './components/DarkModeToggle';
 import LineupPresetManager from './components/LineupPresetManager';
 import ShareLineupButton from './components/ShareLineupButton';
 import Navigation from './components/Navigation';
+import FloatingRecorderButton from './components/ScreenRecorder/FloatingRecorderButton';
+import RecordingLibrary from './components/ScreenRecorder/RecordingLibrary';
 import './App.css';
 
 const TeamBuilder = lazy(() => import('./components/TeamBuilder'));
@@ -700,7 +702,9 @@ function App() {
         )}
 
 
-      </main>
+            <FloatingRecorderButton />
+            <RecordingLibrary />
+    </main>
     </div>
   );
 }
